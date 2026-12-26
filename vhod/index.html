@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Пять дорог к тебе</title>
+<script>
+// До 24.12.2026 здесь спрашивали пароль. Теперь книга открыта, а эта страница живёт ради старых закладок: снимает прежний воркер и ведёт в тот же раздел.
+// Хвост «?o» нужен, чтобы браузер не достал из памяти прежнюю страницу book/, которая отправила бы обратно сюда; книга его тут же убирает.
+(function () {
+  var root = new URL('../', location.href).href, gone = false, sw = navigator.serviceWorker;
+  function go() { if (gone) return; gone = true; location.replace(location.hash === '#tab-tree' ? root : root + 'book/?o' + location.hash); }
+  try { sessionStorage.removeItem('k'); sessionStorage.removeItem('n'); } catch (e) {}
+  setTimeout(go, 1500);
+  if (!sw || !sw.getRegistration) return go();
+  sw.getRegistration(root).then(function (r) { return r && r.scope === root ? r.unregister() : null; }).then(go, go);
+})();
+</script></head><body style="background:#14130f;color:#efe9dc;font:16px/1.5 system-ui,sans-serif;padding:24px"><a href="../book/?o" style="color:#d9b36a">Открыть книгу</a></body></html>
