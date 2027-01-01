@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><title>Ветвь Евдокии</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#f3ede2;--muted:#c9bfae;--dim:#8d8475;--paper:#14120f;--panel:#1d1a16;--panel2:#24201b;--line:#3a342b;--gold:#d9a85b;
+  --ok:#8fd0a2;--okb:#1e3527;--hyp:#b9a8f0;--hypb:#2a2541;--fam:#e6c08a;--famb:#3a2c1a;--hist:#9cc3e6;--histb:#1c2b3a;
+  --serif:Georgia,"Times New Roman","Noto Serif",serif;--sans:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.72 var(--sans)}
+a{color:var(--gold)}
+img{max-width:100%}
+/* Шапка та же, что на странице фильма (film/film.css, .film-nav): тот же шрифт, цвета, место. Лежит поверх обложки раздела; её высоту --navh ставит скрипт. */
+:root{--navh:57px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-bottom:calc(var(--navh)*-1);background:rgba(26,18,12,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(246,234,210,.14);transition:background .3s,transform .3s}
+nav.tabs.low{background:rgba(26,18,12,.86)}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;max-width:1240px;margin:0 auto;padding:8px max(20px,4vw,env(safe-area-inset-right)) 8px max(20px,4vw,env(safe-area-inset-left))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+nav.tabs button,nav.tabs a{flex:none;background:none;border:0;padding:8px 14px;border-radius:22px;font:400 15px/24px "PT Sans",var(--sans);color:#d3bf9c;cursor:pointer;white-space:nowrap;text-decoration:none}
+nav.tabs button:hover,nav.tabs a:hover{color:#f6ead2;background:rgba(246,234,210,.13)}
+nav.tabs button.on{background:#ead9b6;color:#2a1a10;font-weight:700}
+nav.tabs button:focus-visible,nav.tabs a:focus-visible{outline:2px solid #f6ead2;outline-offset:2px}
+#tab-docs{padding-top:var(--navh)}
+/* на телефоне названия стоят в несколько строк, как у фильма; шапка уходит, пока читают вниз, и возвращается, когда листают вверх */
+@media(max-width:1000px),(max-height:500px){nav.tabs .wrap{padding-left:max(8px,calc(4vw - 13px),env(safe-area-inset-left));padding-right:max(8px,calc(4vw - 13px),env(safe-area-inset-right))}nav.tabs.away{transform:translateY(-110%)}}
+.tab{display:none}.tab.on{display:block}
+/* tags */
+.tag{display:inline-block;font:600 .7rem/1.6 var(--sans);letter-spacing:.04em;padding:0 8px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}.hyp{background:var(--hypb);color:var(--hyp)}.fam{background:var(--famb);color:var(--fam)}.hist{background:var(--histb);color:var(--hist)}
+/* hero & scene */
+.hero,.scene{position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hero{min-height:min(78vh,760px)}.scene{min-height:min(64vh,620px)}
+.hero>img,.scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.8) sepia(.35) contrast(1.05) brightness(.55)}
+.hero>img.winter{filter:sepia(.25) contrast(1.05) brightness(.6);object-position:35% 45%}
+.hero::after,.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.1) 0%,rgba(20,18,15,.5) 55%,var(--paper) 100%)}
+.hero .in,.scene .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding-block:18vh 7vh;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));width:100%}
+.hero .in{padding-top:max(18vh,calc(var(--navh) + 40px))}
+.kicker{font:600 .78rem/1.2 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:400 clamp(2.4rem,6.5vw,5.2rem)/1.03 var(--serif);margin:.35em 0 .3em}
+.hero p{max-width:680px;color:var(--muted);font-size:1.12rem}
+.alltree{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:10px 24px;border-radius:26px;background:#ead9b6;color:#2a1a10;font:700 17px/24px "PT Sans",var(--sans);text-decoration:none}
+.alltree:hover{background:#f6ead2}.alltree:focus-visible{outline:2px solid #f6ead2;outline-offset:3px}
+.year{font:400 clamp(3.4rem,10vw,7.5rem)/.9 var(--serif);color:var(--gold)}
+.scene h2{font:400 clamp(1.6rem,3.4vw,2.7rem)/1.15 var(--serif);margin:.2em 0 0}
+.credit{position:absolute;right:12px;bottom:8px;z-index:3;font-size:.68rem;color:var(--dim);max-width:62%;text-align:right;line-height:1.35}
+.credit a{color:var(--dim)}
+@media (max-width:640px){.hero,.scene{flex-wrap:wrap;align-content:flex-end}.credit{position:relative;right:auto;bottom:auto;flex:0 0 100%;max-width:none;margin-top:-5vh;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px))}} /* на телефоне подпись стоит под текстом: поверх него она наезжала на последнюю строку */
+/* text */
+.text{max-width:780px;margin:0 auto;padding-block:5vh 7vh;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h2.ch{font:400 clamp(1.6rem,3vw,2.2rem)/1.2 var(--serif);margin:0 0 .6em}
+.gnav{scroll-margin-top:72px;text-align:center;margin-bottom:.6em}
+.gnav h2.ch{text-align:center}
+#gen-lineage{scroll-margin-top:72px}
+.lineage .why{display:block;margin-top:4px;font:400 .82rem/1.45 var(--sans);color:var(--dim)}
+.gchain{font:400 1rem/1.9 var(--sans);color:var(--dim);margin:0 0 .35em}
+.gchain a{color:var(--dim);text-decoration:none}
+.gchain a:hover{color:var(--ink)}
+.gchain .on{color:var(--paper);background:var(--gold);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.gchain .sep{color:var(--line);margin:0 .1em}
+.ptree{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;margin:1.4em 0 1.8em;font:400 .82rem/1.4 var(--sans);color:var(--muted)}
+.pt-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pt{flex:1 1 150px;max-width:220px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--paper);text-align:center}
+.pt b{display:block;color:var(--ink);font:400 1rem/1.25 var(--serif)}
+.pt span{display:block;margin-top:2px}
+.pt i{display:inline-block;margin-top:5px;font-style:normal;font-size:.7rem;color:var(--ok)}
+.pt.v,.pt.p{border-style:dashed}
+.pt.v i,.pt.p i{color:var(--hyp)}
+.pt.start{border:1.5px solid var(--gold)}
+.pt.me{background:var(--gold);border-color:var(--gold)}
+.pt.me b,.pt.me span,.pt.me i{color:var(--paper)}
+.pt-link{text-align:center;color:var(--hyp);font-size:.72rem;margin:6px 0}
+.pt-row+.pt-row{margin-top:10px}
+.pt-branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.pt-branch{flex:1 1 200px;min-width:0;border:1px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pt-branch.wide{flex:3 1 460px}
+.pt-branch .pt-row{width:100%}
+.pt-branch>.pt{flex:0 0 auto;width:100%;max-width:240px}
+.pt-branch .pt-row .pt{flex:1 1 120px}
+.pt-legend{margin-top:12px;text-align:center;font-size:.72rem;color:var(--dim)}
+.pt-legend .sw{display:inline-block;width:18px;height:10px;border:1px solid var(--line);border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
+.pt-legend .sw.ver{border-style:dashed;border-color:var(--hyp)}
+.version{border:1px dashed var(--hyp);border-radius:12px;background:var(--hypb);padding:12px 16px;margin:1.4em 0;font-size:.95rem}
+.version .vl{font:600 .72rem/1 var(--sans);letter-spacing:.06em;color:var(--hyp);margin-bottom:8px;text-transform:uppercase}
+.version.why{padding:16px 20px}
+.text h3.sub{font:400 1.35rem/1.3 var(--serif);color:var(--ink);margin:1.6em 0 .6em}
+.pt-link{font-weight:500}
+.gladder{padding:18px 18px 14px}
+.gladder .gl-head{margin:0 0 14px;color:var(--muted);font-size:.86rem;text-align:center}
+.gl-row{display:grid;grid-template-columns:96px minmax(0,1fr) 230px;gap:14px;align-items:center}
+.gl-year{font:400 1.05rem/1.2 var(--serif);color:var(--gold);text-align:right}
+.gl-card{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px;min-width:0}
+.gl-card b{display:block;color:var(--ink);font:400 1.06rem/1.3 var(--serif)}
+.gl-card>span{display:block;margin-top:3px;color:var(--muted);font-size:.8rem}
+.gl-card .gl-side{font:italic 400 .86rem/1.3 var(--sans);color:var(--muted)}
+.gl-doc{display:inline-block;margin-top:5px;font-size:.72rem}
+.gl-main .gl-card{border:1.5px solid var(--gold)}
+.gl-rel{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--ink)}
+.gl-rel span{display:block;line-height:1.3}
+.gl-rel em{display:block;font-style:normal;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.gl-link{display:grid;grid-template-columns:96px minmax(0,1fr) 230px;gap:14px}
+.gl-link span{grid-column:2;justify-self:start;margin-left:22px;padding:7px 0 7px 14px;border-left:2px solid var(--line);color:var(--hyp);font-size:.74rem}
+.gl-link.ver span{border-left-style:dashed;border-left-color:var(--hyp)}
+@media (max-width:700px){
+ .gl-row{grid-template-columns:1fr;gap:6px}
+ .gl-year{text-align:left}
+ .gl-rel{flex-direction:row;flex-wrap:wrap;gap:4px 16px;padding:2px 0 2px 10px;margin-left:6px;border-left:2px solid var(--gold)}
+ .gl-link{grid-template-columns:1fr}
+ .gl-link span{grid-column:1}
+}
+
+.version h3{font:400 1.25rem/1.3 var(--serif);color:var(--ink);margin:.2em 0 .5em}
+.version ol{margin:.6em 0 .9em;padding-left:1.4em}
+.version li{margin:.55em 0}
+.gchain .gv{font-style:italic}
+.gchain a.gv{border-bottom:1px dashed var(--hyp)}
+.gchain .sv{color:var(--hyp)}
+.famcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;margin:0 0 1.6em;font:400 .9rem/1.5 var(--sans);color:var(--muted)}
+@media (max-width:640px){.famcard{grid-template-columns:1fr}}
+.famcard .fh{color:var(--gold);font-size:.74rem;letter-spacing:.08em;margin-bottom:8px}
+.famcard .fpar{text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink);font:400 1rem/1.3 var(--serif)}
+.famcard .fstem{width:1px;height:12px;background:var(--line);margin:0 auto}
+.famcard .fkids{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.famcard .kid{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.78rem;color:var(--dim);text-align:center;line-height:1.3}
+.famcard .kid b{display:block;color:var(--muted);font:400 .95rem/1.25 var(--serif)}
+.famcard .kid.me{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.famcard .kid.me b{color:var(--paper)}
+.famcard ul{margin:0;padding-left:1.1em}
+.famcard li{margin:0 0 .45em}
+.famcard .kin{border-radius:10px;padding:12px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+.kin .fh{align-self:flex-start}
+.kin .k-gen{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 14px;max-width:100%}
+.kin .k-role{font:600 .64rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kin .k-p{color:var(--ink);font:400 1rem/1.3 var(--serif);text-align:center}
+.kin .k-arrow{color:var(--hyp);font-size:.76rem;text-align:center;padding:5px 4px;max-width:34em;line-height:1.35}
+.kin .k-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.kin .k-c{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:4px 10px;font-size:.74rem;color:var(--dim);line-height:1.3;text-align:center}
+.kin .k-c b{color:var(--ink);font:400 .98rem/1.25 var(--serif)}
+.kin .k-c em{font-style:normal;font-size:.66rem;margin-top:1px}
+.kin .k-me{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.kin .k-me b{color:var(--paper)}
+.kin .k-next{border:1.5px solid var(--gold)}
+.kin .k-next em{color:var(--gold)}
+.kin .k-note{margin-top:8px;color:var(--fam);font-size:.82rem;text-align:center}
+
+#lb .lbcap{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(860px,92vw);background:rgba(20,18,15,.9);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:400 .8rem/1.45 var(--sans);color:var(--muted);text-align:center}
+#lb .lbcap a{color:var(--gold)}
+.docarch h3{margin:2em 0 .6em}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dcard{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px;font:400 .8rem/1.4 var(--sans);color:var(--muted);min-width:0}
+.dcard img{width:72px;height:72px;object-fit:cover;border-radius:6px;flex:0 0 auto;filter:sepia(.15)}
+.dcard .dnoimg{width:72px;height:72px;flex:0 0 auto;border:1px dashed var(--line);border-radius:6px;font-size:.62rem;color:var(--dim);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.dcard .dtxt{min-width:0}
+.dcard b{display:block;color:var(--ink);font-weight:500}
+.dcard .dcip{display:block;color:var(--dim);font-size:.72rem;margin-top:2px}
+.dcard .dlinks{margin-top:4px}
+.dcard .dlinks a{color:var(--gold)}
+.dlist{font:400 .82rem/1.5 var(--sans);color:var(--muted);padding-left:1.1em}
+.dlist li{margin:0 0 .45em}
+.dlist a{color:var(--gold)}
+.dnote{font-size:.85rem;color:var(--dim)}
+.text p{margin:0 0 1.1em}
+.lead{font:400 1.3rem/1.6 var(--serif)}
+.quote{border-left:2px solid var(--gold);padding:.2em 0 .2em 1.1em;margin:1.6em 0;font:italic 1.15rem/1.6 var(--serif);color:var(--muted)}
+details.more{margin:1.6em 0 .6em;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details.more>summary{cursor:pointer;padding:13px 18px;font:600 .92rem/1.35 var(--sans);color:var(--gold);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.1em;font-weight:700}
+details.more[open]>summary::before{content:"\2212"}
+details.more[open]>summary{border-bottom:1px solid var(--line)}
+details.more>.morein{padding:4px 18px 12px;font-size:.95rem;color:var(--muted)}
+details.more>.morein .doc{background:var(--panel2)}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:1.4em 0;font-size:.93rem;color:var(--muted)}
+.doc b{color:var(--ink)}
+.src{font-size:.78rem;margin-top:6px;color:var(--dim)}
+/* fiction */
+.fiction{max-width:820px;margin:3vh auto 6vh;padding:28px 30px;background:linear-gradient(135deg,#221d16,#1a1611);border:1px solid #4a3d2a;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);position:relative}
+.fiction .fl{font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.fiction h3{font:400 1.6rem/1.25 var(--serif);margin:0 0 .6em}
+.fiction p{font:400 1.08rem/1.75 var(--serif);color:#e8dfcf;margin:0 0 1em}
+@media (max-width:860px){.fiction{margin-left:16px;margin-right:16px;padding:20px}}
+/* place */
+.place{max-width:1180px;margin:4vh auto 8vh;padding:0 16px}
+.place .ph{border-left:3px solid var(--gold);padding-left:16px;margin-bottom:18px}
+.place .pk{font:600 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.place h2{font:400 clamp(2rem,4vw,3rem)/1.1 var(--serif);margin:.2em 0 .1em}
+.place .pm{color:var(--dim);font-size:.9rem}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0}
+.era{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.era b{display:block;font:400 1.25rem/1.2 var(--serif);color:var(--gold);margin-bottom:6px}
+.era p{margin:0;font-size:.93rem;color:var(--muted);line-height:1.6}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery figure{display:flex;flex-direction:column}
+.gallery img{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 25%;background:var(--bg);filter:sepia(.15);cursor:zoom-in;transition:opacity .15s}
+.gallery img:hover{opacity:.85}
+.gallery figcaption{margin-top:auto}
+.gallery figcaption{padding:6px 9px 8px;font-size:.72rem;color:var(--dim);line-height:1.4}
+.gallery figcaption a{color:var(--dim)}
+.gallery.wide{grid-template-columns:1fr;gap:20px;margin:24px 0}
+.gallery.wide img{height:auto;max-height:80vh;object-fit:contain;object-position:50% 50%;filter:sepia(.1)}
+.gallery.wide figcaption{font-size:.82rem;padding:9px 13px 11px}
+/* timeline */
+.timeline{max-width:900px;margin:0 auto;padding-block:5vh 7vh;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.timeline ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 18px 26px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.timeline li b{display:block;font:400 1.3rem/1.2 var(--serif);color:var(--gold)}
+.timeline li span{color:var(--muted);font-size:.95rem}
+.timeline li em{color:var(--fam);font-style:normal}
+/* people */
+.lineage{list-style:none;margin:1.4em 0 1.6em;padding:0 0 0 24px;border-left:2px solid var(--gold);max-width:100%}.lineage li{position:relative;margin:0;padding:0 0 16px 2px}.lineage li:last-child{padding-bottom:0}.lineage li::before{content:"";position:absolute;left:-32px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--paper)}.lineage b{display:block;font:400 1.1rem/1.3 var(--serif);color:var(--ink)}.lineage i{display:block;font-style:normal;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin:2px 0}.lineage span{display:block;color:var(--muted);font-size:.9rem;line-height:1.45}
+.people{max-width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4em 0}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.person img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:var(--bg);border-radius:8px;margin-bottom:8px;filter:sepia(.2)}
+.person b{display:block;font:400 1.06rem/1.3 var(--serif);color:var(--ink)}
+.person span{color:var(--muted);font-size:.83rem}
+.person.me{border-color:var(--gold)}
+/* cards */
+.cards{max-width:1100px;margin:0 auto;padding-block:5vh 8vh;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.cards .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:400 1.2rem/1.3 var(--serif);margin:0 0 6px}
+.card p,.card li{font-size:.92rem;color:var(--muted)}
+.card ul{padding-left:18px;margin:6px 0 0}
+/* tree svg */
+.treebox{max-width:1240px;margin:0 auto;padding-block:4vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto}
+.treebox svg{display:block;margin:0 auto;min-width:1100px}
+
+/* evidence */
+a.ev{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+a.ev:hover{color:var(--gold)}
+a.ev::after{content:"↗";font-size:.7em;color:var(--gold);margin-left:2px;vertical-align:super}
+#evpop{position:fixed;z-index:80;max-width:min(440px,92vw);background:#0f0d0b;border:1px solid #5a4a30;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+#evpop.on{opacity:1}
+#evpop img{display:block;max-width:100%;max-height:320px;border-radius:8px;margin:0 auto}
+#evpop div{font-size:.78rem;color:var(--muted);padding:6px 4px 2px;line-height:1.4}
+.doc::after{content:"";display:block;clear:both}
+.doc a.docimg{float:right;margin:2px 0 8px 14px;width:min(240px,42%);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;background:#000}
+.doc a.docimg img{display:block;width:100%;height:auto}
+.doc .src a{color:var(--gold)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:6px}
+@media (max-width:640px){.doc a.docimg{float:none;display:block;width:100%;margin:0 0 10px}}
+/* reveal */
+.reveal{opacity:1}
+@media (max-width:640px){body{font-size:16px}.scene{min-height:62vh}.gallery{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.gallery img{height:165px}}
+
+/* якорь вкладки не должен уезжать под липкую панель вкладок */
+section.tab{scroll-margin-top:64px}
+
+nav.tabs a.on{background:#ead9b6;color:#2a1a10;font-weight:700}
+.hero>img{object-position:50% 40%}
+.text{padding-block:3vh 3vh}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;justify-items:stretch}
+.mt .pt{max-width:none;position:relative;padding:10px 12px}
+.mt .pt:not(.last)::after{content:"";position:absolute;left:50%;bottom:-23px;height:22px;width:2px;background:var(--gold)}
+.mt .r{grid-column:2}
+.mt .h{position:relative}.mt .h::before{content:"";position:absolute;right:-17px;top:50%;width:16px;height:2px;background:var(--gold)}
+.mt .n::after{display:none}
+.mt .w{grid-column:1/-1;justify-self:center;width:min(100%,420px)}
+.mt .join{width:100%}
+.mt .pt i{color:var(--fam);font-size:.8rem}
+.mt .me i{color:var(--paper)}
+.person.me{background:var(--gold)}.person.me b,.person.me span{color:var(--paper)}
+.people.two .person img{height:300px;max-height:none;object-fit:cover;object-position:50% 20%}
+.gallery figcaption a{color:var(--gold)}
+</style></head>
+<body>
+<nav class="tabs"><div class="wrap"><a class="on" href="../index.html#tab-andreevsky">Андреевские</a><a href="../index.html#tab-enin">Енины</a><a href="../index.html#tab-meshkov">Мешковы и Красули</a><a href="../index.html#tab-atalykov">Аталыковы</a><a href="../index.html#tab-poltoratskaya">Шуляки · Бровко · Черноусы</a><a href="../index.html#tab-docs">Архив документов</a></div></nav>
+<main>
+<header class="hero">
+  <img src="img/rozhnovka.jpg" alt="Рожновка на старой военной карте">
+  <div class="in">
+    <div class="kicker">Бондари · Гавриши · 1712 – 1949 · Рожновка</div>
+    <h1>Ветвь Евдокии</h1>
+    <p>Евдокия Марковна была женой Ивана Васильевича Андреевского и матерью Тимофея. Это рассказ о её родных: козаках Бондарях, которых прозвали Гавришами, о невесте из Гужовки и о крепостных из Максимовки.</p>
+    <a class="alltree" href="../index.html#gen-ivan">Вернуться к Ивану</a>
+  </div>
+</header>
+
+<section class="text">
+  <h2 class="ch">Кто за кем</h2>
+  <p>Слева козаки Бондари, они же Гавриши, от отца к сыну. Справа их жёны.</p>
+  <div class="ptree mt">
+    <div class="pt h"><b>Григорий Бондарь</b><span>около 1712 – до 1793</span></div>
+    <div class="pt n"><b>Агафия Семионовна</b><span>жива в 1787</span></div>
+    <div class="pt h"><b>Павел Григорьевич</b><span>около 1755 – после 1826</span></div>
+    <div class="pt n"><b>Анастасия Андреевна</b><span>умерла в 1826</span></div>
+    <div class="pt h"><b>Пётр Павлович</b><span>около 1796 – 1847</span></div>
+    <div class="pt n"><b>Евдокия Петровна</b><span>умерла до 1839</span></div>
+    <div class="pt h"><b>Илья Гавриш</b><span>1836 – 1898</span></div>
+    <div class="pt v n"><b>Дария Ищенко</b><span>около 1836, из Гужовки</span><span>дочь Фёдора и Екатерины</span></div>
+    <div class="pt h"><b>Марк Гавриш</b><span>родился около 1865</span></div>
+    <div class="pt n"><b>Анна Черненко</b><span>около 1869 – до 1908</span><span>из Максимовки</span></div>
+    <div class="pt w me"><b>Евдокия Марковна</b><span>муж Иван Васильевич Андреевский</span><span>1891 – 1949</span></div>
+    <div class="pt w start last"><b>Тимофей Иванович</b><span>и Светлана Тимофеевна</span><span>1929 – 1986</span></div>
+    
+  </div>
+  <p class="dnote">Насколько надёжно каждое звено, сказано в конце страницы.</p>
+</section>
+
+<section class="text">
+  <h2 class="ch">Где они жили</h2>
+  <p>Рожновка лежит у речки Удай, километрах в восьми к югу от Мартыновки. Рядом, за четыре километра, Максимовка, а за рекой Гужовка. На старой карте все три села видны разом, и вокруг каждого стоят ветряки. Отсюда родом почти все, о ком здесь речь.</p>
+  <p>Жили в Рожновке по-разному. Почти всё село принадлежало помещикам, а вольных козаков было немного: в 1858 году всего двадцать восемь семей. Бондари были из них.</p>
+  <div class="gallery wide"><figure><img src="img/karta.jpg" alt="Рожновка, Максимовка и Гужовка на карте XIX века"><figcaption>Рожновка, Максимовка и Гужовка на военной карте XIX века. Крестики на ножках это ветряки. Мартыновка осталась выше, за краем снимка.</figcaption></figure></div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Григорий Бондарь</h2>
+  <p class="lead">Около 1712 – до 1793. Самое раннее колено, которое видно надёжно.</p>
+  <p>В 1787 году козаку Григорию Бондарю семьдесят пять, жене его Агафии семьдесят четыре. По тем временам это глубокая старость. С ними сын Павел, невестка и внуки, а рядом вдова ещё одного сына со своими детьми.</p>
+  <div class="gallery wide"><figure><img src="img/e1787.jpg" alt="Роспись 1787 года: Григорий Бондарь с семьёй"><figcaption>Роспись Рожновки, 1787 год, двор 7: «Григорій… Бондаръ», 75, жена Агафия, 74, сын Павел, 32. ГАЧО, ф. 679, оп. 1, д. 441, л. 424 об. · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMP-Q938-C" target="_blank" rel="noopener">открыть лист</a></figcaption></figure></div>
+  <p>Почти за полвека до этого, в 1740 году, в Рожновке записан молодой Григорий, и жену его тоже зовут Агафия. Живут они во дворе Гавриила Бондаря. Похоже, это они и есть, только в самом начале.</p>
+  <div class="gallery wide"><figure><img src="img/e1740.jpg" alt="Роспись 1740 года: двор Гавриила Бондаря"><figcaption>1740 год, двор 3: «Гавріилъ Іоановъ синъ Бондаръ», ниже «Григорій Іоановъ синъ», 20, с женой Агафией. ЦДІАК, ф. 127, оп. 1015, спр. 5, л. 420 об.</figcaption></figure></div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Как Бондари стали Гавришами</h2>
+  <p>Бондарь это мастер, который делает бочки и вёдра. В селе Бондарей было много, и их надо было как-то различать. В феврале 1799 года священник крестил Максима, сына «козака Павла Гавришенка и жены его Настасіи». Через год в росписи тот же Павел с той же Настасьей и годовалым Максимом стоит уже как Бондарь.</p>
+  <p>Так они и жили с двумя фамилиями. Откуда взялась вторая, точно неизвестно. Возможно, от того самого Гавриила, в чьём дворе когда-то начинал Григорий.</p>
+  <div class="gallery wide"><figure><img src="img/e1799.jpg" alt="Крещение Максима, 1799 год"><figcaption>19 февраля 1799 года, № 8: «Крещенъ младенецъ Максимъ, рожденъ отъ родителей козака Павла Гавришенка и жены его Настасіи». Метрическая книга Рожновки</figcaption></figure></div>
+  <p>Павел пережил жену. Анастасия умерла <a class="ev" href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMG-1SQ6-N" target="_blank" rel="noopener">5 марта 1826 года</a>, а летом того же года он записан вдовцом: семьдесят восемь лет, при сыне Петре и невестке Евдокии.</p>
+</section>
+
+<section class="text">
+  <h2 class="ch">Пётр и Евдокия Петровна</h2>
+  <p>20 июля 1836 года, на Ильин день, у Петра и Евдокии родился мальчик. Имя долго не выбирали: Илья. Через три недели они похоронили другого сына, четырёхлетнего Петра.</p>
+  <div class="gallery wide"><figure><img src="img/e1836.jpg" alt="Рождение Ильи, 1836 год"><figcaption>Рожновка, 20 июля 1836 года, № 21: «у рожновскаго козака Петра Павлова Бондаря и законной жены его Евдокіи Петровой родился сынъ Илія». ГАЧО, ф. 679, оп. 1, д. 159, л. 453 · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMP-8WPM-G" target="_blank" rel="noopener">открыть лист</a></figcaption></figure></div>
+  <p>Матери Илья не запомнил: она умерла, когда ему не было и трёх. Отец женился снова, на Анне Григорьевне, а в апреле 1847 года умер от чахотки. Илье шёл одиннадцатый год.</p>
+  <p>Запись о смерти Петра подписал пономарь Рожновки Василий Андриевский. Судя по всему, это сын мартыновского дьячка Давида. Через шестьдесят два года внук его брата Павла, Иван, приедет в Рожновку за невестой, правнучкой этого Петра.</p>
+  <div class="gallery wide"><figure><img src="img/e1847.jpg" alt="Смерть Петра Бондаря, 1847 год"><figcaption>3 апреля 1847 года: «Селенія Рожновки козакъ Петръ Павловъ Бондарь», 51, «отъ чахотки». ГАЧО, метрическая книга Рожновки · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMG-1S77-Z" target="_blank" rel="noopener">открыть лист</a></figcaption></figure></div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Илья и Дария</h2>
+  <p>Невесту Илье нашли за рекой, в Гужовке. 25 апреля 1858 года туда пришла перепись, и Дария ещё стоит в отцовском доме: Фёдор Андреевич Ищенко, жена его Екатерина Григорьевна и пять дочерей, Дария старшая, ей двадцать два.</p>
+  <div class="gallery wide"><figure><img src="img/e1858r.jpg" alt="Перепись 1858 года: дочери Фёдора Ищенко"><figcaption>Гужовка, 25 апреля 1858 года: «Федора Андреева жена Екатерина Григорьева», 42, «его дочери Дарія», 22, Агрипина, 12, и три младшие. ГАЧО, ф. 805, оп. 1, д. 402 · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMZ-W3GD-R" target="_blank" rel="noopener">открыть лист</a></figcaption></figure></div>
+  <p>А через два дня, 27 апреля, священник записал её как невесту: «козакъ села Рожновки Василій Петровъ Гавришъ и козачка Гужовская Дарія Феодорова Ищенкова». Жених в бумаге назван Василием. Но пятью днями раньше перепись была и в Рожновке, и холостой сын у Гавришей там один, Илья. Судя по всему, это он, а имя перепутали.</p>
+  <div class="gallery wide"><figure><img src="img/e1858o.jpg" alt="Брачный обыск 1858 года"><figcaption>Запись перед венчанием, 27 апреля 1858 года: «Козакъ села Рожновки Василій Петровъ Гавришъ и козачка… Дарія Феодорова Ищенкова». ГАЧО · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMP-ZSCX-P" target="_blank" rel="noopener">открыть лист</a></figcaption></figure></div>
+</section>
+<aside class="fiction">
+  <div class="fl">Художественная реконструкция · вымысел на основе фактов</div>
+  <h3>26 апреля 1858 года. Гужовка, накануне</h3>
+  <p>Двор подмели дважды. Екатерина Григорьевна третий раз пересчитывала рушники и третий раз сбивалась.</p>
+  <p>Агрипине было двенадцать, и весело было ей одной. Она ходила за сестрой по пятам и всё спрашивала, далеко ли до Рожновки.</p>
+  <p>— Через поле и через Удай, — сказала Дария. — Увидишь ещё. Крёстной тебя позову.</p>
+  <p>— К кому крёстной?</p>
+  <p>— К кому-нибудь, — ответила Дария и впервые за день улыбнулась.</p>
+</aside>
+<section class="text">
+  <p>Агрипина и правда стала крёстной. 19 августа 1861 года у Ильи и Дарии родилась дочь Васса, и в церковной книге рядом с ней записана «козака… Федора Ищенка дочь дѣвица Агрипина». В той же записи священник вывел фамилию отца, «Гавришъ», а сверху приписал: «Бондарь, оный же». Одна эта приписка и связала две фамилии.</p>
+  <div class="gallery wide"><figure><img src="img/e1861.jpg" alt="Рождение Вассы, 1861 год"><figcaption>19 августа 1861 года: «Козакъ села Рожновки Илія Петровъ сынъ Гавришъ», над строкой «Бондарь, оный же», «законная его жена Дарія Федорова». <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMG-1S3B-H" target="_blank" rel="noopener">Открыть лист</a></figcaption></figure></div>
+  <p>Илья умер 6 января 1898 года от тифа.</p>
+</section>
+
+<section class="text">
+  <h2 class="ch">Крепостные из Максимовки</h2>
+  <p>Мать Евдокии, Анна Черненко, была из другого мира. За четыре километра от вольной козачьей хаты, в Максимовке, люди принадлежали господам Ротмистровым.</p>
+  <p>28 мая 1838 года у крестьянина Ивана Чорненко и жены его Марии родился сын Василий. Крёстным записан сам барин или его родственник, прапорщик егерского полка Виктор Ротмистров.</p>
+  <div class="gallery wide"><figure><img src="img/e1838.jpg" alt="Рождение Василия Черненко, 1838 год"><figcaption>Максимовка, 28 мая 1838 года: «отъ крестьянина Г. Ротмистрова… Ивана Григорьева Чорненка» родился Василий. Справа крёстный, «прапорщикъ Викторъ Іоанновъ Ротмистровъ». <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMP-84MD-H" target="_blank" rel="noopener">Открыть лист</a></figcaption></figure></div>
+  <p>В переписи 1858 года Василию двадцать один. Следующей в той же барской ведомости стоит семья Тимофея Салко, у него дочь Мария, шестнадцати лет. Через три года их всех освободили. А ещё лет через восемь родилась Анна. Василий и Мария, по всем приметам, её отец и мать.</p>
+  <div class="gallery wide"><figure><img src="img/e1858m.jpg" alt="Перепись крепостных Максимовки, 1858 год"><figcaption>Максимовка, 10 мая 1858 года, крепостные Ротмистровых. Вверху «Иванъ Григорьевъ Чорный» с сыном Василием, 21, под ними Тимофей Андреевич Салко, справа его дочь Мария, 16. ГАЧО, ф. 805, оп. 1, д. 403, л. 478 об. – 479</figcaption></figure></div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Марк и Анна</h2>
+  <p>31 января 1886 года сын козака обвенчался с дочерью бывших крепостных. Марку двадцать, Анне семнадцать. В графе о звании у неё стоит «собственница»: так стали писать крестьян, которые выкупали свою землю.</p>
+  <div class="gallery wide"><figure><img src="img/e1886.jpg" alt="Свадьба Марка и Анны, 1886 год"><figcaption>31 января 1886 года: «Козакъ Маркъ… Гавришъ», 20, и «Собственница Анна Васильева Черненкова», 17. <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSM4-PRFN" target="_blank" rel="noopener">Открыть лист</a></figcaption></figure></div>
+  <p>Детей у них родилось восемь, и четверых они похоронили маленькими: Иулитту, Марфу, Павла и Наталию. Выросли Мария, Евдокия и Александра, а что стало с Иваном, неизвестно. Сама Анна умерла между 1903 и 1908 годом, ей не было и сорока. В мае 1908 года Марк женился второй раз. Евдокии шёл семнадцатый год.</p>
+</section>
+
+<section class="text">
+  <h2 class="ch">Евдокия Марковна</h2>
+  <p class="lead">2 августа 1891 – 1 января 1949. Жена Ивана Васильевича, мать Тимофея.</p>
+  <div class="gallery wide"><figure><img src="img/e1891.jpg" alt="Рождение Евдокии, 1891 год"><figcaption>2 августа 1891 года, № 40: Евдокия, «Козакъ Маркъ Иліинъ Гавришъ и законная его жена Анна Василіева». <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMP-YS1V-C" target="_blank" rel="noopener">Открыть лист</a></figcaption></figure></div>
+  <h3 class="sub">Свадьба</h3>
+  <p>25 января 1909 года, через восемь месяцев после второй женитьбы отца, Евдокия вышла замуж. Ей семнадцать, жениху из Мартыновки девятнадцать. Венчались у неё дома, в рожновской Покровской церкви. За жениха ручались муж его сестры, Филипп Тюткало, и Иван Ткаченко, по всей видимости, дядя с материнской стороны. За невесту Артемон Гавриш и Яков Левченко, муж старшей сестры Марии. После венчания молодые уехали в Мартыновку, где их ждала свекровь, <a href="../matrona/index.html">Матрона Яковлевна</a>.</p>
+  <div class="gallery wide"><figure><img src="img/e1909.jpg" alt="Свадьба Ивана и Евдокии, 1909 год"><figcaption>25 января 1909 года: «Почетный гражданинъ с. Мартыновки… Іоаннъ Васильевъ Андріевскій», 19, и «Козачка Евдокія Маркова». <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMZ-D9H6-Q" target="_blank" rel="noopener">Открыть лист</a></figcaption></figure></div>
+  <h3 class="sub">Дети</h3>
+  <p>Первую дочь она назвала Натальей, как звали её умершую сестрёнку. Случайно ли, мы не знаем. Двух следующих сыновей похоронила двухмесячными.</p>
+  <div class="people">
+    <div class="person"><b>Наталья</b><span>1910. В 1935 году вышла за Пантелея Устименко и осталась в Мартыновке</span></div>
+    <div class="person"><b>Никифор</b><span>1915, прожил два месяца</span></div>
+    <div class="person"><b>Харитон</b><span>1917, прожил два месяца</span></div>
+    <div class="person"><b>Иван</b><span>1919. Бухгалтер в колхозе, солдат 1943 года</span></div>
+    <div class="person"><b>Николай</b><span>1925 – 2007. Ветеран войны</span></div>
+    <div class="person me"><b>Тимофей</b><span>1929 – 1986. Десятое колено рода Андреевских</span></div>
+  </div>
+  <h3 class="sub">Извещение</h3>
+  <p>Она пережила две войны, коллективизацию и голод 1933 года, когда в Мартыновке, по воспоминаниям, умер каждый пятый. Осенью 1943 года старшего сына, Ивана, забрали на фронт. В январе 1944-го из части пришло извещение: «Убит 21.10.1943 г., похоронен с. Пилява». А Иван был жив и вернулся домой.</p>
+  <h3 class="sub">Первое января</h3>
+  <p>Евдокия Марковна умерла 1 января 1949 года от порока сердца, ей шёл пятьдесят восьмой год. Тимофею было девятнадцать. О смерти жены в сельсовете заявил сам Иван Васильевич и расписался под актом. Вместе они прожили без малого сорок лет.</p>
+  <div class="gallery wide"><figure><img src="img/e1949.jpg" alt="Подпись Ивана Васильевича под актом 1949 года"><figcaption>Акт о смерти Евдокии Марковны, 1 января 1949 года. Заявил «Андрієвський Іван Васильович», ниже его подпись. ГАЧО, ф. Р-8986, оп. 1, д. 368, л. 24 об. · <a href="https://commons.wikimedia.org/wiki/File:ДАЧгО_Р-8986-1-368_Книга_державної_реєстрації_актів_про_смерть_(1949).pdf" target="_blank" rel="noopener">открыть книгу</a></figcaption></figure></div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Муж и сыновья</h2>
+  <p>Снимков Евдокии у нас нет. Зато есть её муж и сыновья.</p>
+  <div class="people two">
+    <div class="person"><img src="img/ivan-syn.jpg" alt="Иван Васильевич с сыном Иваном у стога сена"><b>Иван Васильевич и сын Иван</b><span>Муж Евдокии справа. Слева тот самый сын, которого в 1944 году записали убитым.</span></div>
+    <div class="person"><img src="img/timofey.jpg" alt="Тимофей Иванович в молодости"><b>Тимофей Иванович</b><span>Младший сын. В восемнадцать ушёл на железную дорогу, в двадцать пять уехал в казахскую степь.</span></div>
+    
+  </div>
+</section>
+
+<section class="text">
+  <h2 class="ch">Насколько это точно</h2>
+  <div class="doc"><b>Доказано записями.</b> Григорий, Павел, Пётр и Илья идут от отца к сыну, мать Ильи Евдокия Петровна. Бондари и Гавриши одна семья. Марк и Анна родители Евдокии, а она мать Тимофея.</div>
+  <div class="doc"><b>Крепкий вывод.</b> Марк сын именно этого Ильи: записи о его рождении нет, но сходятся отчество, село и родня. Жена Ильи Дария та самая Дария Ищенко из Гужовки, хотя жених в бумаге назван Василием. Отец Анны Василий Черненко: другого подходящего в Максимовке не нашлось.</div>
+  <div class="doc"><b>Предположение.</b> Мать Анны Мария Салко. Марк сын Дарии, а не другой жены Ильи. Григорий 1740 года и Григорий 1787-го один человек: отчество у них записано по-разному.</div>
+  <div class="doc"><b>Ещё ищем.</b> Записи о рождении Марка и Анны, родителей Анастасии и Евдокии Петровны.</div>
+  <p class="dnote">Имена, возраст и события взяты из переписей, церковных росписей, метрических книг и актов загса. Возраст ставили со слов, поэтому годы рождения приблизительные.</p>
+  <p><a class="alltree" href="../index.html#gen-ivan">Вернуться к Ивану Васильевичу</a></p>
+</section>
+</main>
+<div id="lb"><img alt=""></div>
+<script>
+const bar=document.querySelector('nav.tabs'),lb=document.getElementById('lb');let was=0;
+if(bar){new ResizeObserver(()=>document.documentElement.style.setProperty('--navh',bar.offsetHeight+'px')).observe(bar);
+addEventListener('scroll',()=>{const y=Math.max(0,scrollY);bar.classList.toggle('low',y>40);if(Math.abs(y-was)>6){bar.classList.toggle('away',y>was&&y>bar.offsetHeight*2);was=y}},{passive:true});
+bar.addEventListener('focusin',()=>bar.classList.remove('away'));
+if(/^https?:$/.test(location.protocol)&&/\/book\/(matrona|evdokia)\//.test(location.pathname)){const a=document.createElement('a');a.href='../../';a.textContent='Фильм';bar.firstElementChild.prepend(a)}}
+document.addEventListener('click',e=>{const i=e.target.closest('.gallery img,.person img');if(i){lb.firstElementChild.src=i.src;lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body></html>
