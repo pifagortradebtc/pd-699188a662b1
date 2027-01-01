@@ -1,0 +1,61 @@
+/* Первая страница сайта и проигрыватель. Фильм — обычный видеофайл в обычном <video>: кнопки, перемотка и полный экран у него от самого телефона или браузера, поверх картинки ничего своего. */
+:root{color-scheme:dark;--night:#1a120c;--ink:#f6ead2;--soft:#d3bf9c;--paper:#ead9b6;--red:#c4452b;--fire:#ffb865;--face:"Old Standard TT",Georgia,"Times New Roman",serif;--ui:"PT Sans",-apple-system,"Segoe UI",Arial,sans-serif;--l:max(20px,4vw,env(safe-area-inset-left,0px));--r:max(20px,4vw,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 var(--ui);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:400;font-family:var(--face);margin:0;text-wrap:balance}
+ol{list-style:none;margin:0;padding:0}
+svg{fill:currentColor}
+/* главная */
+#cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(rgba(18,11,6,.25),rgba(18,11,6,.62) 48%,rgba(18,11,6,.93)),url(frames/c8-dorogi.jpg) 50% 40%/cover}
+.nav{flex:none;background:rgba(26,18,12,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(246,234,210,.14);padding-top:env(safe-area-inset-top,0px)}
+.nav div{display:flex;flex-wrap:wrap;gap:2px 4px;max-width:1240px;margin:0 auto;padding:8px max(8px,calc(4vw - 13px),env(safe-area-inset-right,0px)) 8px max(8px,calc(4vw - 13px),env(safe-area-inset-left,0px))}
+.nav a,.nav span{padding:10px 14px;border-radius:22px;font-size:15px;line-height:24px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.nav span{background:var(--paper);color:#2a1a10;font-weight:700}
+.cover-in{flex:1 0 auto;width:100%;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(22px,3.5vh,56px);padding:max(4vh,26px) var(--r) max(24px,env(safe-area-inset-bottom,0px)) var(--l)}
+/* свободная высота экрана: одна доля между кнопками и роликами, две под роликами, чтобы они не прижимались к низу */
+.cover-in header{flex:1 0 auto}.cover-in::after{content:"";flex:2 0 0px}
+#cover h1{font-size:clamp(2.7rem,min(6vw,9.5vh),5rem);line-height:1.02}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3.2vh,30px)}
+.go{background:var(--red);color:#fff;font-size:1.15rem;font-weight:700;padding:12px 30px;border-radius:6px;min-height:52px}
+.go.plain{background:rgba(246,234,210,.16)}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.film{display:block;width:100%;text-align:left;border-radius:6px}
+.film img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;transition:filter .3s}
+.film .t{display:block;min-width:0;padding-top:8px}
+.film small{display:block;font-size:14px;color:var(--soft)}.film b{display:block;font:400 1.35rem/1.2 var(--face);text-wrap:balance}
+/* фильм */
+.screen{background:#000;line-height:0}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.about{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:12px var(--r) 14px var(--l)}
+.name{flex:1 1 12em;min-width:0}
+.name h2{font-size:1.45rem;line-height:1.2}.name p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--soft)}
+.wide{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(246,234,210,.14);font-size:15px;white-space:nowrap}
+.wide svg{width:22px;height:22px}
+.oops{flex-basis:100%;margin:0;color:var(--fire);font-size:15px}.oops button{min-height:44px;padding:0 6px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.more{padding:6px max(8px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));border-top:1px solid rgba(246,234,210,.14)}
+.home{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px}.home svg{width:20px;height:20px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:7px 12px;border-radius:8px;text-align:left}
+.row[aria-current]{background:rgba(246,234,210,.13)}
+.row img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:4px;background:#2a1c12}
+.row small{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35;color:#e4d5b8;font-variant-numeric:tabular-nums}
+.row b{display:block;font:400 1.24rem/1.2 var(--face);text-wrap:balance}
+.links{margin-top:10px;padding-top:12px;border-top:1px solid rgba(246,234,210,.16)}.links h3{padding:0 12px 4px;font-size:1.24rem}
+.links a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:24px}
+@media(hover:hover){.go:hover{background:#ad3a22}.go.plain:hover,.wide:hover{background:rgba(246,234,210,.26)}.film:hover img{filter:brightness(1.18)}.nav a:hover{color:var(--ink);background:rgba(246,234,210,.13)}.row:hover,.home:hover,.links a:hover{background:rgba(246,234,210,.1)}}
+@media(max-width:900px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.films{grid-template-columns:1fr;gap:14px}.film{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center}.film .t{padding:0}}
+/* телефон стоя: картинка сверху во всю ширину и остаётся на месте, когда листают список */
+@media(max-width:899px) and (orientation:portrait){.screen{position:sticky;top:0;z-index:1;padding-top:env(safe-area-inset-top,0px)}}
+/* телефон лёжа: картинка занимает весь экран браузера целиком, без полей другого цвета */
+@media(orientation:landscape) and (max-height:500px){.screen{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}.screen video{aspect-ratio:auto;height:100vh;height:100svh}}
+/* компьютер и планшет лёжа: фильм слева, список справа */
+@media(min-width:900px) and (min-height:501px){
+  #watch{--col:clamp(300px,26vw,400px);--g:24px;display:grid;grid-template-columns:minmax(0,1fr) var(--col);grid-template-rows:auto 1fr;gap:0 var(--g);max-width:calc((100vh - 150px)*16/9 + var(--col) + 3*var(--g));min-height:100vh;margin:0 auto;padding:var(--g)}
+  .screen{border-radius:8px;overflow:hidden}.about{align-self:start;padding:16px 0}.name h2{font-size:2rem}.name p{font-size:15px}
+  .more{grid-column:2;grid-row:1/3;border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.film img{transition:none}}

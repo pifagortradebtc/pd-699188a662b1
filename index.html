@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<base href="film/">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<script>
+window.FILM_V="85bfbe8122";
+window.FILM_LINKS=[["Андреевские","../book/?o#tab-andreevsky"],["Енины","../book/?o#tab-enin"],["Мешковы и Красули","../book/?o#tab-meshkov"],["Аталыковы","../book/?o#tab-atalykov"],["Шуляки · Бровко · Черноусы","../book/?o#tab-poltoratskaya"],["Архив документов","../book/?o#tab-docs"]];
+/* Первая страница сайта — фильм. Адрес с названием раздела у корня (…/#tab-enin, так он выглядел до 23.12.2026) ведёт в книгу. */
+(function () {
+  'use strict';
+  var root = new URL('./', location.href);
+  function section() {
+    if (location.hash.indexOf('#tab-') !== 0) return;
+    if (location.hash === '#tab-tree') { try { history.replaceState(null, '', root.href); } catch (e) {} return; }   // на месте «Древа» теперь фильм
+    location.replace(new URL('book/?o' + location.hash, root).href);
+  }
+  section(); window.addEventListener('hashchange', section);
+  /* Браузер держит эту страницу в запасе до десяти минут. Обновили сайт в это время — к прежней странице придёт новый film.js, вместе они не работают.
+     Поэтому ошибка в файлах фильма, пока страница ещё загружается, значит: взять страницу заново. Один раз на версию, чтобы не ходить по кругу. */
+  window.addEventListener('error', function (ev) {
+    if (document.readyState === 'complete' || String(ev.filename).indexOf(root.href + 'film/') !== 0) return;
+    try { if (sessionStorage.getItem('film-v') === window.FILM_V) return; sessionStorage.setItem('film-v', window.FILM_V); } catch (e) { return; }
+    location.reload();
+  });
+  /* До 24.12.2026 книга была под паролем, и у родных остался воркер, который её расшифровывал. Снимаем его и забываем ключ. */
+  try { sessionStorage.removeItem('k'); sessionStorage.removeItem('n'); } catch (e) {}
+  var sw = navigator.serviceWorker;
+  if (sw && sw.getRegistration) sw.getRegistration(root.href).then(function (r) { if (r && r.scope === root.href) return r.unregister(); }).catch(function () {});
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a120c">
+<title>Пять дорог к тебе</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital@0;1&family=PT+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="player.css?v=85bfbe8122"></head><body>
+<main id="cover">
+  <nav class="nav" id="nav" aria-label="Разделы сайта"><div id="nav-in"><span aria-current="page">Фильм</span><a href="../book/?o#tab-andreevsky">Андреевские</a><a href="../book/?o#tab-enin">Енины</a><a href="../book/?o#tab-meshkov">Мешковы и Красули</a><a href="../book/?o#tab-atalykov">Аталыковы</a><a href="../book/?o#tab-poltoratskaya">Шуляки · Бровко · Черноусы</a><a href="../book/?o#tab-docs">Архив документов</a></div></nav>
+  <div class="cover-in">
+    <header><h1>Пять дорог к тебе</h1><div class="acts"><button class="go" id="go">Смотреть с начала</button><button class="go plain" id="resume" hidden></button></div></header>
+    <ol class="films" id="films"></ol>
+  </div>
+</main>
+<main id="watch" hidden>
+  <div class="screen" id="screen"><video id="video" controls playsinline webkit-playsinline preload="metadata" controlslist="nodownload" aria-label="Фильм"></video></div>
+  <div class="about">
+    <div class="name"><h2 id="name"></h2><p id="where"></p></div>
+    <button class="wide" id="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM4 15h2v3h3v2H4zM18 18v-3h2v5h-5v-2z"/></svg>На весь экран</button>
+    <p class="oops" id="oops" role="status" hidden>Фильм не загружается, похоже, пропала связь. <button id="retry">Попробовать ещё раз</button></p>
+  </div>
+  <div class="more">
+    <button class="home" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.600 3 11.200l1.300 1.500L5.500 11.700V20h5v-5.500h3V20h5v-8.300l1.200 1 1.300-1.500z"/></svg>На главную</button>
+    <ol class="list" id="list"></ol>
+    <nav class="links" id="links" aria-labelledby="links-h" hidden><h3 id="links-h">Семьи и документы</h3></nav>
+  </div>
+</main>
+<script src="films/films.js?v=85bfbe8122"></script><script src="player.js?v=85bfbe8122"></script>
+</body></html>
